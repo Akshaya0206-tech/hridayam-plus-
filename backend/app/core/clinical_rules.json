@@ -1,0 +1,52 @@
+{
+  "_note": "Demonstration rules for the prototype. Every list and threshold here must be reviewed and approved by clinicians before real use.",
+  "version": "demo-rules-1.0",
+  "minimum_age": 18,
+  "red_flags": [
+    { "key": "severe_breathlessness", "label": "Severe breathlessness, unable to speak in full sentences" },
+    { "key": "acute_chest_pain", "label": "Acute chest pain or pressure now" },
+    { "key": "collapse", "label": "Collapse or loss of consciousness today" },
+    { "key": "confusion_or_cold", "label": "New confusion, or cold and clammy skin" }
+  ],
+  "symptoms": [
+    { "key": "breathless_activity", "label": "Breathlessness during activity" },
+    { "key": "breathless_rest", "label": "Breathlessness at rest" },
+    { "key": "fatigue", "label": "Fatigue" },
+    { "key": "leg_swelling", "label": "Swelling of legs" }
+  ],
+  "history": [
+    { "key": "diabetes", "label": "Diabetes" },
+    { "key": "hypertension", "label": "Hypertension" },
+    { "key": "previous_cardiac", "label": "Previous cardiac condition" },
+    { "key": "kidney_disease", "label": "Chronic kidney disease" },
+    { "key": "tobacco", "label": "Tobacco use" }
+  ],
+  "high_risk": {
+    "minimum_age": 40,
+    "any_of": ["diabetes", "hypertension", "previous_cardiac", "kidney_disease"]
+  },
+  "priority": [
+    { "priority": "P1", "reason": "Breathlessness at rest (stable patient)", "all_of": ["breathless_rest"] },
+    { "priority": "P1", "reason": "Breathlessness with swelling of legs", "all_of": ["breathless_activity", "leg_swelling"] },
+    { "priority": "P1", "reason": "Symptoms with a previous cardiac condition", "all_of": ["previous_cardiac"], "any_of": ["breathless_activity", "fatigue", "leg_swelling"] },
+    { "priority": "P2", "reason": "Symptomatic patient", "any_of": ["breathless_activity", "fatigue", "leg_swelling", "other"] },
+    { "priority": "P3", "reason": "No current symptoms", "all_of": [] }
+  ],
+  "priority_targets_days": { "P1": 7, "P2": 14, "P3": 30 },
+  "ecg": {
+    "required_leads": ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"],
+    "minimum_seconds": 8,
+    "maximum_seconds": 60,
+    "sampling_rates": [250, 500, 1000]
+  },
+  "monitoring": {
+    "flag_rate_min": 0.12,
+    "flag_rate_max": 0.27,
+    "confirmed_share_min": 0.20,
+    "quality_rejection_max": 0.10,
+    "echo_completion_min": 0.60,
+    "audited_negative_low_ef_max": 0.02,
+    "audit_fraction": 0.02,
+    "minimum_sample": 10
+  }
+}

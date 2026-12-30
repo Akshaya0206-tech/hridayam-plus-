@@ -1,0 +1,38 @@
+[
+  {
+    "key": "flagged_a",
+    "file": "flagged_a.json",
+    "label": "Flagged ECG (sample A)",
+    "outcome": "flagged"
+  },
+  {
+    "key": "flagged_b",
+    "file": "flagged_b.csv",
+    "label": "Flagged ECG (sample B)",
+    "outcome": "flagged"
+  },
+  {
+    "key": "not_flagged_a",
+    "file": "not_flagged_a.json",
+    "label": "Not-flagged ECG (sample A)",
+    "outcome": "not_flagged"
+  },
+  {
+    "key": "not_flagged_b",
+    "file": "not_flagged_b.csv",
+    "label": "Not-flagged ECG (sample B)",
+    "outcome": "not_flagged"
+  },
+  {
+    "key": "poor_quality",
+    "file": "poor_quality.json",
+    "label": "Poor-quality ECG",
+    "outcome": "cannot_read"
+  },
+  {
+    "key": "unknown_valid",
+    "file": "unknown_valid.csv",
+    "label": "Valid ECG with no simulated result",
+    "outcome": "unavailable"
+  }
+]

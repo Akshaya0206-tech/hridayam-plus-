@@ -1,0 +1,9 @@
+{
+  "name": "Hridayam Pulse (demonstration prototype)",
+  "short_name": "Hridayam Pulse",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#702D3D",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

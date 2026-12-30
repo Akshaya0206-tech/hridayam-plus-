@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/* Hridayam Clinical Workspace: every colour, font and radius in the app comes from here.
+   Tailwind's own palette is switched off so a page cannot drift from the identity. */
+@theme static {
+  --font-sans: 'Inter Variable', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Nirmala UI', system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans Variable', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Nirmala UI', system-ui, sans-serif;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  /* Identity */
+  --color-brand: #702d3d;
+  --color-brand-dark: #54202d;
+  --color-rose: #f2e4e7;
+  --color-page: #faf8f5;
+  --color-ink: #29262b;
+  --color-taupe: #b8aea6;
+  --color-muted: #70676b;
+  --color-line: #e7dfdc;
+  --color-subtle: #f4efeb;
+  --color-rule: #d3c9c4;  /* secondary button outline */
+  --color-edge: #8f8586;  /* form control outline, 3:1 on white */
+  /* Meaning. Always shown with words or an icon, never colour alone. */
+  --color-bad: #b42318;
+  --color-bad-dark: #8e1b12;
+  --color-bad-soft: #fcebe9;
+  --color-warn: #a66a26;
+  --color-warn-ink: #8a5319; /* amber text: #a66a26 is just under AA on white */
+  --color-warn-soft: #fbf1e4;
+  --color-good: #28765a;
+  --color-good-soft: #e8f3ee;
+  --color-info: #365e91;
+  --color-info-soft: #e9eff7;
+  /* Charts: burgundy first, a deeper dusty rose for comparison (3:1 on white, colour-blind safe pair). */
+  --color-series-1: #702d3d;
+  --color-series-2: #b77a8a;
+
+  /* ECG paper */
+  --color-ecg-minor: #f7eeec;
+  --color-ecg-major: #e8d3cf;
+
+  --default-transition-duration: 160ms;
+}
+
+@layer base {
+  body { @apply bg-page text-ink font-sans text-sm antialiased; }
+  button, [role='button'], label:has(input), summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: var(--color-white); }
+  input, select, textarea { font: inherit; }
+  h1, h2, h3 { font-family: var(--font-heading); text-wrap: balance; }
+  a, button, summary { transition: color 160ms, background-color 160ms, border-color 160ms; }
+}
+
+@layer components {
+  .control { @apply min-h-10 w-full rounded-md border border-edge bg-white px-3 py-2 text-sm text-ink placeholder:text-muted disabled:bg-subtle; }
+  .control:focus, .control:focus-within { outline: 2px solid var(--color-brand); outline-offset: -1px; }
+  .control[aria-invalid='true'] { border-color: var(--color-bad); }
+  .choice { @apply flex min-h-11 items-center gap-3 rounded-md border border-rule bg-white px-3 py-2 hover:border-edge has-checked:border-brand has-checked:bg-rose; }
+  .choice:has(:checked) .text-muted { color: var(--color-ink); }
+  .data-table .link { white-space: nowrap; }
+  .choice input { @apply size-4 shrink-0; accent-color: var(--color-brand); }
+  .link { @apply font-medium text-brand underline-offset-2 hover:underline; }
+  .skeleton { @apply rounded bg-line; animation: skeleton 1.2s ease-in-out infinite alternate; }
+
+  /* On phones a table row becomes a labelled block, so no column is dropped. */
+  @media (width < 48rem) {
+    .data-table, .data-table tbody { display: block; }
+    .data-table thead { @apply sr-only; }
+    .data-table tbody tr { @apply grid grid-cols-2 gap-x-4 gap-y-2.5 px-4 py-3.5; }
+    .data-table td { @apply min-w-0 p-0! text-left! wrap-anywhere; }
+    .data-table td[data-label]:not(:first-child)::before { content: attr(data-label); @apply mb-0.5 block text-xs text-muted; }
+    .data-table td:first-child, .data-table td[data-label=''] { @apply col-span-2; }
+    .data-table td:empty { display: none; }
+  }
+}
+
+@keyframes skeleton { from { opacity: 1; } to { opacity: 0.45; } }
+@keyframes appear { from { opacity: 0; } }
+@utility appear { animation: appear 160ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

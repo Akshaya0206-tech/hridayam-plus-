@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8.3
+httpx>=0.27
+# Only used to build a tiny throw-away model that exercises the ONNX adapter.
+onnx>=1.17
